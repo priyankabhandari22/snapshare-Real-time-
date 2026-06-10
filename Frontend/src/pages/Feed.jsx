@@ -18,7 +18,7 @@ const Feed = () => {
   const authHeaders = token ? { Authorization: `Bearer ${token}` } : {};
 
   useEffect(() => {
-    axios.get("http://localhost:3000/api/posts")
+    axios.get("https://snapshare-real-time.onrender.com/api/posts")
       .then((res) => {
         setPosts(res.data.posts);
         setLoading(false);
@@ -33,7 +33,7 @@ const Feed = () => {
   useEffect(() => {
     if (!token) return;
     const h = { Authorization: `Bearer ${token}` };
-    axios.get("http://localhost:3000/api/user/saved-posts", { headers: h })
+    axios.get("https://snapshare-real-time.onrender.com/api/user/saved-posts", { headers: h })
       .then(res => {
         const saved = {};
         res.data.posts.forEach(p => { saved[p._id] = true; });
@@ -44,7 +44,7 @@ const Feed = () => {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:3000/api/delete-post/${id}`, { headers: authHeaders });
+      await axios.delete(`https://snapshare-real-time.onrender.com/api/delete-post/${id}`, { headers: authHeaders });
       setPosts(posts.filter(post => post._id !== id));
     } catch (error) {
       console.error("Error deleting post:", error);
@@ -53,7 +53,7 @@ const Feed = () => {
 
   const handleLike = async (id) => {
     try {
-      const res = await axios.put(`http://localhost:3000/api/like-post/${id}`, {}, { headers: authHeaders });
+      const res = await axios.put(`https://snapshare-real-time.onrender.com/api/like-post/${id}`, {}, { headers: authHeaders });
       setPosts(posts.map(post =>
         post._id === id ? res.data.post : post
       ));
@@ -65,7 +65,7 @@ const Feed = () => {
 
   const handleSave = async (id) => {
     try {
-      const res = await axios.put(`http://localhost:3000/api/user/save-post/${id}`, {}, { headers: authHeaders });
+      const res = await axios.put(`https://snapshare-real-time.onrender.com/api/user/save-post/${id}`, {}, { headers: authHeaders });
       setSavedPosts(prev => ({ ...prev, [id]: res.data.saved }));
     } catch (error) {
       console.error("Save error:", error);
@@ -88,7 +88,7 @@ const Feed = () => {
   const handleComment = async (id) => {
     if (!commentText[id]?.trim()) return;
     try {
-      const res = await axios.post(`http://localhost:3000/api/comment-post/${id}`, {
+      const res = await axios.post(`https://snapshare-real-time.onrender.com/api/comment-post/${id}`, {
         text: commentText[id]
       }, { headers: authHeaders });
       setPosts(posts.map(p => p._id === id ? res.data.post : p));

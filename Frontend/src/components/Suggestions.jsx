@@ -9,7 +9,7 @@ const Suggestions = () => {
   const navigate = useNavigate();
   useEffect(() => {
     if (!token) return;
-    axios.get('http://localhost:3000/api/user/suggestions', {
+    axios.get('https://snapshare-real-time.onrender.com/api/user/suggestions', {
       headers: { Authorization: `Bearer ${token}` }
     })
       .then(res => setUsers(res.data.users))
@@ -20,7 +20,7 @@ const Suggestions = () => {
 
   const handleFollow = async (id) => {
     try {
-      const res = await axios.put(`http://localhost:3000/api/user/follow/${id}`, {}, {
+      const res = await axios.put(`https://snapshare-real-time.onrender.com/api/user/follow/${id}`, {}, {
         headers: { Authorization: `Bearer ${token}` }
       });
       if (res.data.followed) {

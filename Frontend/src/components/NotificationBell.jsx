@@ -16,7 +16,7 @@ const NotificationBell = () => {
     if (!token) return;
     const h = { Authorization: `Bearer ${token}` };
     const fetch = () => {
-      axios.get('http://localhost:3000/api/notifications', { headers: h })
+      axios.get('https://snapshare-real-time.onrender.com/api/notifications', { headers: h })
         .then(res => {
           setNotifications(res.data.notifications);
           setUnread(res.data.notifications.filter(n => !n.read).length);
@@ -37,7 +37,7 @@ const NotificationBell = () => {
   }, []);
 
   const markRead = async () => {
-    await axios.put('http://localhost:3000/api/notifications/read-all', {}, {
+    await axios.put('https://snapshare-real-time.onrender.com/api/notifications/read-all', {}, {
       headers: { Authorization: `Bearer ${token}` }
     });
     setNotifications(prev => prev.map(n => ({ ...n, read: true })));

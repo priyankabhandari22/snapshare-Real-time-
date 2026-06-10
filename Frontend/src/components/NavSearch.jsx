@@ -15,7 +15,7 @@ const NavSearch = () => {
   useEffect(() => {
     if (!query.trim()) { setResults([]); return; } // eslint-disable-line react-hooks/set-state-in-effect
     const timer = setTimeout(() => {
-      axios.get(`http://localhost:3000/api/user/search?q=${query}`, {
+      axios.get(`https://snapshare-real-time.onrender.com/api/user/search?q=${query}`, {
         headers: { Authorization: `Bearer ${token}` }
       }).then(res => {
         setResults(res.data.users);

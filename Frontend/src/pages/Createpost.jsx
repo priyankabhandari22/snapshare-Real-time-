@@ -21,7 +21,7 @@ const CreatePost = () => {
     formData.append("caption", caption);
 
     try {
-      await axios.post("http://localhost:3000/api/create-post", formData, {
+      await axios.post("https://snapshare-real-time.onrender.com/api/create-post", formData, {
         headers: {
           Authorization: `Bearer ${token}`,
           'Content-Type': 'multipart/form-data'

@@ -24,7 +24,7 @@ const Profile = () => {
   const headers = token ? { Authorization: `Bearer ${token}` } : {};
 
   useEffect(() => {
-    axios.get(`http://localhost:3000/api/user/profile/${username}`)
+    axios.get(`https://snapshare-real-time.onrender.com/api/user/profile/${username}`)
       .then(res => {
         setProfile(res.data.user);
         setPosts(res.data.posts);
@@ -39,14 +39,14 @@ const Profile = () => {
 
   useEffect(() => {
     if (!token) return;
-    axios.get('http://localhost:3000/api/user/saved-posts', { headers })
+    axios.get('https://snapshare-real-time.onrender.com/api/user/saved-posts', { headers })
       .then(res => setSavedPosts(res.data.posts))
       .catch(() => {});
   }, [token]);
 
   const handleFollow = async () => {
     try {
-      const res = await axios.put(`http://localhost:3000/api/user/follow/${profile._id}`, {}, { headers });
+      const res = await axios.put(`https://snapshare-real-time.onrender.com/api/user/follow/${profile._id}`, {}, { headers });
       setFollowed(res.data.followed);
       setProfile(prev => ({
         ...prev,
@@ -75,7 +75,7 @@ const Profile = () => {
     try {
       const formData = new FormData();
       formData.append('profilePic', file);
-      const res = await axios.put('http://localhost:3000/api/user/update-profile-pic', formData, { headers });
+      const res = await axios.put('https://snapshare-real-time.onrender.com/api/user/update-profile-pic', formData, { headers });
       setProfile(prev => ({ ...prev, profilePic: res.data.user.profilePic }));
       if (isOwn) refreshUser();
     } catch (err) {

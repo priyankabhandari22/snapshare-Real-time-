@@ -24,7 +24,7 @@ const PostModal = ({ post, onClose, onDelete, onSaveToggle, initialSaved }) => {
 
   const handleLike = async () => {
     try {
-      const res = await axios.put(`http://localhost:3000/api/like-post/${postData._id}`, {}, { headers: authHeaders });
+      const res = await axios.put(`https://snapshare-real-time.onrender.com/api/like-post/${postData._id}`, {}, { headers: authHeaders });
       setPostData(res.data.post);
       setLiked(!liked);
     } catch (err) { console.error(err); }
@@ -32,7 +32,7 @@ const PostModal = ({ post, onClose, onDelete, onSaveToggle, initialSaved }) => {
 
   const handleSave = async () => {
     try {
-      const res = await axios.put(`http://localhost:3000/api/user/save-post/${postData._id}`, {}, { headers: authHeaders });
+      const res = await axios.put(`https://snapshare-real-time.onrender.com/api/user/save-post/${postData._id}`, {}, { headers: authHeaders });
       setSaved(res.data.saved);
       onSaveToggle?.(postData._id, res.data.saved);
     } catch (err) { console.error(err); }
@@ -47,7 +47,7 @@ const PostModal = ({ post, onClose, onDelete, onSaveToggle, initialSaved }) => {
   const handleComment = async () => {
     if (!commentText.trim()) return;
     try {
-      const res = await axios.post(`http://localhost:3000/api/comment-post/${postData._id}`,
+      const res = await axios.post(`https://snapshare-real-time.onrender.com/api/comment-post/${postData._id}`,
         { text: commentText }, { headers: authHeaders });
       setPostData(res.data.post);
       setCommentText('');
@@ -56,7 +56,7 @@ const PostModal = ({ post, onClose, onDelete, onSaveToggle, initialSaved }) => {
 
   const handleDelete = async () => {
     try {
-      await axios.delete(`http://localhost:3000/api/delete-post/${postData._id}`, { headers: authHeaders });
+      await axios.delete(`https://snapshare-real-time.onrender.com/api/delete-post/${postData._id}`, { headers: authHeaders });
       onDelete(postData._id);
       onClose();
     } catch (err) { console.error(err); }

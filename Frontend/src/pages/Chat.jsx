@@ -24,7 +24,7 @@ const Chat = () => {
 
   useEffect(() => {
     if (!token) return;
-    const s = io('http://localhost:3000', {
+    const s = io('https://snapshare-real-time.onrender.com', {
       auth: { token }
     });
     setSocket(s); // eslint-disable-line react-hooks/set-state-in-effect
@@ -64,7 +64,7 @@ const Chat = () => {
   useEffect(() => {
     if (!searchQuery.trim()) { setSearchResults([]); return; } // eslint-disable-line react-hooks/set-state-in-effect
     const timer = setTimeout(() => {
-      axios.get(`http://localhost:3000/api/user/search?q=${searchQuery}`, {
+      axios.get(`https://snapshare-real-time.onrender.com/api/user/search?q=${searchQuery}`, {
         headers: { Authorization: `Bearer ${token}` }
       }).then(res => {
         setSearchResults(res.data.users.filter(u => u._id !== uid));

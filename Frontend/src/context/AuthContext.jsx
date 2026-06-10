@@ -18,7 +18,7 @@ export const AuthProvider = ({ children }) => {
       return;
     }
     let cancelled = false;
-    axios.get('http://localhost:3000/api/auth/me', {
+    axios.get('https://snapshare-real-time.onrender.com/api/auth/me', {
       headers: { Authorization: `Bearer ${storedToken}` }
     })
       .then(res => { if (!cancelled) setUser(res.data.user); })
@@ -34,7 +34,7 @@ export const AuthProvider = ({ children }) => {
   }, []);
 
   const login = async (email, password) => {
-    const res = await axios.post('http://localhost:3000/api/auth/login', { email, password });
+    const res = await axios.post('https://snapshare-real-time.onrender.com/api/auth/login', { email, password });
     localStorage.setItem('token', res.data.token);
     setToken(res.data.token);
     setUser(res.data.user);
@@ -42,7 +42,7 @@ export const AuthProvider = ({ children }) => {
   };
 
   const register = async (username, email, password) => {
-    const res = await axios.post('http://localhost:3000/api/auth/register', { username, email, password });
+    const res = await axios.post('https://snapshare-real-time.onrender.com/api/auth/register', { username, email, password });
     localStorage.setItem('token', res.data.token);
     setToken(res.data.token);
     setUser(res.data.user);
@@ -58,7 +58,7 @@ export const AuthProvider = ({ children }) => {
   const refreshUser = async () => {
     const storedToken = localStorage.getItem('token');
     if (storedToken) {
-      const res = await axios.get('http://localhost:3000/api/auth/me', {
+      const res = await axios.get('https://snapshare-real-time.onrender.com/api/auth/me', {
         headers: { Authorization: `Bearer ${storedToken}` }
       });
       setUser(res.data.user);

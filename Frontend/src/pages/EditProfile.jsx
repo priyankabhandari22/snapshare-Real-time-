@@ -16,7 +16,7 @@ const EditProfile = () => {
     setSaving(true);
     setError('');
     try {
-      await axios.put('http://localhost:3000/api/user/edit-profile', { bio }, {
+      await axios.put('https://snapshare-real-time.onrender.com/api/user/edit-profile', { bio }, {
         headers: { Authorization: `Bearer ${token}` }
       });
       await refreshUser();
