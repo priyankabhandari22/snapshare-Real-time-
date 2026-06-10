@@ -1,0 +1,130 @@
+:root {
+  --bg-gradient: linear-gradient(135deg, #fdfbfb, #ebedee);
+  --white: rgba(255, 255, 255, 0.85);
+  --border: rgba(0, 0, 0, 0.1);
+  --text-dark: #262626;
+  --text-light: #8e8e8e;
+  --primary: linear-gradient(135deg, #ff416c, #ff4b2b);
+}
+
+.create-post {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background: var(--bg-primary);
+  font-family: 'Segoe UI', sans-serif;
+  padding: 10px;
+}
+
+.create-form {
+  width: 100%;
+  max-width: 420px;
+  padding: 30px;
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px var(--shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: fadeIn 0.5s ease;
+  transition: background 0.2s, border-color 0.2s;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.create-form h2 {
+  text-align: center;
+  color: var(--text-primary);
+  font-size: 24px;
+  font-weight: 600;
+}
+
+.create-form input[type="text"],
+.create-form input[type="file"] {
+  width: 100%;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  font-size: 14px;
+  background: var(--input-bg);
+  color: var(--text-primary);
+  transition: 0.3s;
+}
+
+.create-form input::placeholder {
+  color: var(--text-secondary);
+}
+
+.create-form input:focus {
+  outline: none;
+  border-color: #ff416c;
+  box-shadow: 0 0 8px rgba(255, 65, 108, 0.3);
+}
+
+.create-form button {
+  padding: 12px;
+  border: none;
+  border-radius: 10px;
+  background: var(--primary);
+  color: white;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 5px 15px rgba(255, 65, 108, 0.3);
+}
+
+.create-form button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(255, 65, 108, 0.4);
+}
+
+.create-form button:disabled {
+  opacity: 0.6;
+  cursor: default;
+  transform: none;
+}
+
+::placeholder {
+  color: var(--text-secondary);
+}
+
+@media (max-width: 500px) {
+  .create-form {
+    width: 95%;
+    padding: 20px;
+    border-radius: 15px;
+  }
+
+  .create-form h2 {
+    font-size: 20px;
+  }
+
+  .create-form input {
+    padding: 10px;
+    font-size: 13px;
+  }
+
+  .create-form button {
+    padding: 10px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 768px) {
+  .create-form {
+    max-width: 90%;
+  }
+}
